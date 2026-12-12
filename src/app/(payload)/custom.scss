@@ -1,1 +1,126 @@
-:root { --theme-bg: #f7f8fa; --theme-elevation-0: #fff; --theme-elevation-50: #f4f6f8; --theme-text: #17212b; --theme-success-500: #0d806b; }
+/* OTM Control Tower — Payload admin theme.
+   Scoped to Payload so the public website theme is unaffected. */
+:root {
+  color-scheme: light;
+  --theme-bg: #f3f6f6;
+  --theme-text: #172a30;
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f7f9f9;
+  --theme-elevation-100: #edf2f2;
+  --theme-elevation-150: #e5ebeb;
+  --theme-elevation-200: #dce5e4;
+  --theme-elevation-800: #24383d;
+  --theme-success-500: #087e78;
+  --theme-success-600: #066761;
+  --theme-border-color: #dce5e4;
+}
+
+html, body {
+  background: #f3f6f6;
+  color: #172a30;
+}
+
+/* Make every form label readable, including Payload's minimal auth views. */
+.template-minimal,
+.template-minimal *,
+.payload,
+.payload *,
+[class*="create-first-user"],
+[class*="login"] {
+  color-scheme: light;
+}
+
+.template-minimal label,
+.template-minimal .field-label,
+.template-minimal legend,
+.template-minimal p,
+.template-minimal h1,
+.template-minimal h2,
+.template-minimal h3,
+.template-minimal .field-description,
+.template-minimal [class*="label"],
+[class*="create-first-user"] label,
+[class*="create-first-user"] [class*="label"],
+[class*="login"] label,
+[class*="login"] [class*="label"] {
+  color: #263a40 !important;
+  opacity: 1 !important;
+}
+
+/* Consistent, high-contrast form controls. */
+.template-minimal input,
+.template-minimal textarea,
+.template-minimal select,
+[class*="create-first-user"] input,
+[class*="create-first-user"] textarea,
+[class*="create-first-user"] select,
+[class*="login"] input,
+[class*="login"] textarea,
+[class*="login"] select {
+  min-height: 46px;
+  padding: 11px 13px;
+  color: #172a30 !important;
+  background: #ffffff !important;
+  border: 1px solid #bdccca !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.template-minimal input:focus,
+.template-minimal textarea:focus,
+.template-minimal select:focus,
+[class*="create-first-user"] input:focus,
+[class*="login"] input:focus {
+  border-color: #087e78 !important;
+  outline: 3px solid rgba(8, 126, 120, .15) !important;
+  outline-offset: 1px;
+}
+
+.template-minimal input::placeholder,
+.template-minimal textarea::placeholder {
+  color: #718187 !important;
+  opacity: 1 !important;
+}
+
+/* Give the first-user flow a deliberate, calm workspace. */
+.template-minimal main,
+.template-minimal .template-minimal__wrap {
+  color: #172a30;
+}
+
+.template-minimal form {
+  gap: 17px;
+}
+
+.template-minimal button,
+.template-minimal [type="submit"],
+[class*="create-first-user"] button {
+  min-height: 46px;
+  border-radius: 7px !important;
+  background: #087e78 !important;
+  border-color: #087e78 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.template-minimal button:hover,
+.template-minimal [type="submit"]:hover,
+[class*="create-first-user"] button:hover {
+  background: #066761 !important;
+  border-color: #066761 !important;
+}
+
+.template-minimal a {
+  color: #087e78;
+}
+
+/* Admin sidebar and global shell retain readable ink on light surfaces. */
+.payload,
+.payload__root,
+.nav,
+.app-header,
+[class*="dashboard"] {
+  color: #172a30;
+}
