@@ -13,6 +13,15 @@ export const Users: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text' },
-    { name: 'role', type: 'select', defaultValue: 'member', options: [{ label: 'Administrator', value: 'admin' }, { label: 'Member', value: 'member' }] },
+    {
+      name: 'role',
+      type: 'select',
+      defaultValue: 'member',
+      access: {
+        create: ({ req }) => (req.user as any)?.role === 'admin',
+        update: ({ req }) => (req.user as any)?.role === 'admin',
+      },
+      options: [{ label: 'Administrator', value: 'admin' }, { label: 'Member', value: 'member' }],
+    },
   ],
 }
