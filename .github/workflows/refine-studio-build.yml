@@ -1,0 +1,24 @@
+name: Refine Studio build
+on:
+  push:
+    branches:
+      - feature/refine-admin-studio
+  pull_request:
+    branches:
+      - feature/admin-first-user-ui
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npm run build
+        env:
+          DATABASE_URL: postgres://build:build@127.0.0.1:5432/build
+          PAYLOAD_SECRET: ci-only-secret-do-not-use-in-production
+          NEXT_PUBLIC_SERVER_URL: http://localhost:3000
