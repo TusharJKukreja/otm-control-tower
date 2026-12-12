@@ -33,7 +33,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         <div className="top-actions">
           <Link className="search-link" href="/learning"><Search size={16} /> Search <kbd>⌘ K</kbd></Link>
           <ThemeToggle />
-          <Link className="admin-link" href="/admin">Admin <ArrowUpRight size={14} /></Link>
+          <Link className="admin-link" href="/studio">Admin Studio <ArrowUpRight size={14} /></Link>
         </div>
       </header>
       <main>{children}</main>

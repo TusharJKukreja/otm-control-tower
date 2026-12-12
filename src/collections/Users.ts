@@ -11,6 +11,17 @@ export const Users: CollectionConfig = {
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => (req.user as any)?.role === 'admin',
   },
+  hooks: {
+    beforeChange: [
+      async ({ data, operation, req }) => {
+        if (operation === 'create') {
+          const existing = await req.payload.find({ collection: 'users', limit: 1, depth: 0, overrideAccess: true })
+          data.role = existing.totalDocs === 0 ? 'admin' : 'member'
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     { name: 'name', type: 'text' },
     {
