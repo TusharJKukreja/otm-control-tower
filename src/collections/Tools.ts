@@ -1,0 +1,2 @@
+import type { CollectionConfig } from 'payload'
+export const Tools: CollectionConfig = { slug: 'tools', admin: { useAsTitle: 'name', defaultColumns: ['name','url','sortOrder'] }, access: { read: () => true, create: ({req}) => Boolean(req.user), update: ({req}) => Boolean(req.user), delete: ({req}) => Boolean(req.user) }, fields: [{ name: 'name', type: 'text', required: true }, { name: 'description', type: 'textarea' }, { name: 'url', type: 'text', required: true }, { name: 'icon', type: 'text' }, { name: 'sortOrder', type: 'number', defaultValue: 0 }] }
