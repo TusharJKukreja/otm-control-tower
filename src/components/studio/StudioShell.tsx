@@ -2,8 +2,8 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { LayoutDashboard, BookOpen, FileText, MessagesSquare, Users, Image, Wrench, LogOut, ShieldCheck, Menu } from 'lucide-react'
-const links=[['Overview','/studio',LayoutDashboard],['Interview Q&A','/studio/questions',MessagesSquare],['Blog Studio','/studio/articles',FileText],['Learning Content','/studio/learning-topics',BookOpen],['Community','/studio/discussions',Users],['Media Library','/studio/media',Image],['Tools','/studio/tools',Wrench]] as const
+import { LayoutDashboard, BookOpen, FileText, MessagesSquare, Users, Image, Wrench, LogOut, ShieldCheck, Flag } from 'lucide-react'
+const links=[['Overview','/studio',LayoutDashboard],['Interview Q&A','/studio/questions',MessagesSquare],['Blog Studio','/studio/articles',FileText],['Learning Content','/studio/learning-topics',BookOpen],['Community','/studio/discussions',Users],['Report Queue','/studio/reports',Flag],['Media Library','/studio/media',Image],['Tools','/studio/tools',Wrench]] as const
 export default function StudioShell({children}:{children:React.ReactNode}){
  const path=usePathname(),router=useRouter(),[ready,setReady]=useState(false),[email,setEmail]=useState('')
  useEffect(()=>{let live=true;const token=localStorage.getItem('otm-studio-token');if(!token){router.replace('/studio/login');return}

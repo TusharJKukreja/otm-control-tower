@@ -10,6 +10,7 @@ const resources = [
   { name: 'learning-topics', label: 'Learning Content' },
   { name: 'questions', label: 'Interview Q&A' },
   { name: 'discussions', label: 'Community' },
+  { name: 'reports', label: 'Community Moderation' },
   { name: 'replies', label: 'Replies' },
   { name: 'users', label: 'Members' },
   { name: 'media', label: 'Media Library' },
