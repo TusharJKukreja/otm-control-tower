@@ -50,3 +50,41 @@
 .community-guidelines .side-panel-title{color:var(--teal)}
 :root[data-theme="dark"] .community-guidelines{background:#1b302f;border-color:#2b4845}
 @media(max-width:760px){.theme-toggle{padding:8px}.theme-toggle span{display:none}.community-heading{align-items:flex-start}.community-mark{display:none}.community-layout{grid-template-columns:1fr}.community-empty{min-height:300px;padding:30px 23px}.community-empty h2{font-size:23px}.community-section-head h2{font-size:20px}}
+
+
+/* Focused documentation reader */
+.learning-page{padding-top:38px;padding-bottom:32px}
+.learning-intro{margin-bottom:22px}
+.learning-intro h1{font-size:clamp(34px,4vw,46px);margin:9px 0}
+.learning-intro p{margin:0;max-width:760px;font-size:13px}
+.learning-reader-layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;align-items:stretch}
+.learning-module-list{position:sticky;top:92px;max-height:calc(100dvh - 124px);overflow:auto;padding:14px 12px}
+.module-list-item{display:flex;align-items:flex-start;gap:10px;padding:8px 7px;color:var(--muted);font-size:11px;line-height:1.4;border-bottom:1px solid var(--line)}
+.module-list-item span{font:9px 'DM Mono';color:var(--teal);flex:none;padding-top:1px}
+.module-list-note{font-size:10px;line-height:1.6;color:var(--muted);padding:8px 7px 0}
+.oracle-reader{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--white);overflow:hidden;box-shadow:var(--shadow)}
+.oracle-reader-toolbar{min-height:62px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.oracle-reader-heading{display:flex;align-items:center;gap:11px;color:var(--teal)}
+.oracle-reader-heading div{display:grid;gap:4px}
+.oracle-reader-heading strong{font:700 12px 'Manrope';color:var(--ink)}
+.oracle-reader-heading span{font:10px 'DM Mono';color:var(--muted)}
+.reader-open-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--teal);font-size:11px;font-weight:700;white-space:nowrap}
+.reader-open-link:hover{border-color:var(--teal);background:var(--mint)}
+.oracle-iframe-wrap{height:calc(100dvh - 270px);min-height:520px;position:relative;background:#fff}
+.oracle-doc-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+.oracle-frame-fallback{position:absolute;bottom:10px;left:12px;display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #dce7e4;border-radius:7px;background:rgba(255,255,255,.96);color:#53636b;font-size:10px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.oracle-frame-fallback svg{color:#087e78;flex:none}
+.oracle-frame-fallback a{color:#087e78;font-weight:700}
+.oracle-reader-footnote{padding:9px 14px;margin:0;border-top:1px solid var(--line);font-size:10px;line-height:1.5;color:var(--muted)}
+:root[data-theme="dark"] .oracle-reader{background:#172326}
+:root[data-theme="dark"] .oracle-frame-fallback{background:rgba(255,255,255,.96);color:#53636b}
+@media(max-width:760px){
+ .learning-page{padding-top:28px;padding-bottom:25px}
+ .learning-reader-layout{grid-template-columns:1fr}
+ .learning-module-list{position:relative;top:auto;max-height:190px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+ .learning-module-list .list-heading,.learning-module-list .module-list-note{grid-column:1/-1}
+ .oracle-reader-toolbar{align-items:flex-start}
+ .oracle-reader-heading strong{font-size:11px}
+ .reader-open-link{font-size:10px;padding:7px 8px}
+ .oracle-iframe-wrap{height:72dvh;min-height:480px}
+}
