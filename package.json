@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "generate:types": "payload generate:types",
-    "payload": "payload"
+    "payload": "payload",
+    "preview": "bash scripts/live-preview.sh"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.0.0",
